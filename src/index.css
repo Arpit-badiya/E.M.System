@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+body {
+    background-color: #111;
+    color: #fff;
+}
+
+#task-list {
+    scrollbar-width: none;
+}
