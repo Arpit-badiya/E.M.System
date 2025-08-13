@@ -1,10 +1,160 @@
 @import "tailwindcss";
 
-body {
-    background-color: #111;
-    color: #fff;
+:root {
+    --bg: #0b0f14;
+    --panel: #111827;
+    --muted: #94a3b8;
+    --brand: #0ea5e9; /* sky-500 */
+    --mx: 50%;
+    --my: 50%;
+    --cursor-x: 0px;
+    --cursor-y: 0px;
+    --ripple-x: 0px;
+    --ripple-y: 0px;
+    --ripple-scale: 0;
 }
 
-#task-list {
-    scrollbar-width: none;
+* {
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(1000px 500px at var(--mx) var(--my), rgba(14,165,233,.12), transparent),
+                radial-gradient(800px 400px at calc(100% - var(--mx)) calc(100% - var(--my)), rgba(16,185,129,.10), transparent),
+                var(--bg);
+    color: #e5e7eb;
+    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+#task-list { scrollbar-width: none; }
+#task-list::-webkit-scrollbar { display: none; }
+
+/* Light custom cursor - optional */
+.cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(var(--cursor-x), var(--cursor-y));
+    transition: transform 0.1s ease;
+    display: none; /* Hidden by default */
+}
+
+/* Show custom cursor only when enabled */
+body.custom-cursor {
+    cursor: none;
+}
+
+body.custom-cursor .cursor-dot {
+    display: block;
+}
+
+/* Enhanced hover effects */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.btn:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+.card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border: 1px solid rgba(148,163,184,0.15);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25), 0 2px 6px rgba(0,0,0,0.2) inset;
+    transform: perspective(1000px) translateY(var(--ty, 0)) rotateX(var(--rx, 0)) rotateY(var(--ry, 0));
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.btn {
+    border-radius: 9999px;
+    padding: 10px 18px;
+    font-weight: 600;
+    transition: transform 140ms ease, background-color 180ms ease, opacity 180ms ease;
+}
+
+.btn-primary { background: var(--brand); color: white; }
+.btn-danger { background: #ef4444; color: white; }
+.btn-success { background: #10b981; color: white; }
+.btn-warning { background: #f59e0b; color: #111827; }
+
+.btn:hover { opacity: 0.95; }
+.btn:active { transform: translateY(1px); }
+
+.heading {
+    background: linear-gradient(90deg, #7dd3fc, #34d399 60%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Professional subtle animations */
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fade-in 360ms ease both; }
+.animate-fade-in-up { animation: fade-in-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Stagger helper for child items */
+.stagger > * { animation: fade-in-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 60ms; }
+.stagger > *:nth-child(2) { animation-delay: 120ms; }
+.stagger > *:nth-child(3) { animation-delay: 180ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
+.stagger > *:nth-child(5) { animation-delay: 300ms; }
+.stagger > *:nth-child(6) { animation-delay: 360ms; }
+
+.hover-raise:hover { --ty: -3px; }
+
+/* Task list scroll snapping */
+#task-list { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.task-card { scroll-snap-align: start; }
+
+/* Row hover in tables */
+.row { transition: background-color 200ms ease, border-color 200ms ease; }
+.row:hover { background-color: #0b1220; border-color: rgba(148,163,184,0.35); }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in, .animate-fade-in-up, .stagger > * { animation: none !important; }
+    .btn, .card, .hover-raise, .row { transition: none !important; }
+    .card { transform: none !important; }
+    .cursor-dot { display: none !important; }
+    body.custom-cursor { cursor: auto !important; }
 }

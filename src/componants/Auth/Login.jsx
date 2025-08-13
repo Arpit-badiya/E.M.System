@@ -18,34 +18,35 @@ const Login = ({handleLogin}) => {
 
 
   return (
-    <div className='flex h-screen w-screen items-center justify-center bg-black'>
-      <div className='border-2 rounded-xl border-emerald-600 p-20 '>
+    <div className='min-h-screen w-screen flex items-center justify-center px-4 animate-fade-in'>
+      <div className='card glass w-full max-w-md p-8 hover-raise tilt'>
+        <div className='text-center mb-6'>
+          <h1 className='text-3xl font-bold heading'>Welcome back</h1>
+          <p className='text-sm text-slate-400 mt-1'>Sign in to your account</p>
+        </div>
         <form 
-        onSubmit={(e)=>{
-          submitHandler(e)
-
-        }}
-        className='flex flex-col items-center justify-center'>
+          onSubmit={(e)=>{ submitHandler(e) }}
+          className='flex flex-col gap-3'>
+          <label className='text-sm text-slate-300'>Email</label>
           <input
-          value={email}
-          onChange={(e)=>{
-            setEmail(e.target.value)
-          }}
-          required className=' border-2 outline-none bg-transparent placeholder:text-gray-400 border-emerald-600 py-3 px-5 text-xl rounded-full' type="email" placeholder='Enter Your Email' 
-          
+            value={email}
+            onChange={(e)=>{ setEmail(e.target.value) }}
+            required
+            className='w-full rounded-lg outline-none bg-[#0f172a] border border-slate-700 focus:border-sky-500 py-3 px-4 text-base placeholder:text-slate-500'
+            type="email" placeholder='you@example.com'
           />
+          <label className='text-sm text-slate-300 mt-1'>Password</label>
           <input 
-          value={password}
-          onChange={(e)=>{
-            setPassword(e.target.value)
-          }}
-          required className=' border-2 mt-3 outline-none bg-transparent placeholder:text-gray-400 border-emerald-600 py-3 px-5 text-xl rounded-full' type="password" placeholder='Enter Your Password'
-           />
-          <button className='text-white mt-5 outline-none border-none placeholder:text-white bg-emerald-600 py-3 px-5 text-xl rounded-full'>Login</button>
+            value={password}
+            onChange={(e)=>{ setPassword(e.target.value) }}
+            required
+            className='w-full rounded-lg outline-none bg-[#0f172a] border border-slate-700 focus:border-sky-500 py-3 px-4 text-base placeholder:text-slate-500'
+            type="password" placeholder='••••••••'
+          />
+          <button className='btn btn-primary mt-4 w-full'>Login</button>
+         
         </form>
-
       </div>
-
     </div>
   )
 }

@@ -1,21 +1,21 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { AuthContext } from '../../context/AuthProvider'
 
-const NewTask = ({data}) => {
+const NewTask = ({data, employeeEmail, index}) => {
+  const [_, __, actions] = useContext(AuthContext)
+  const onAccept = () => actions.updateTaskStatus({ employeeEmail, taskIndex: index, status: 'active' })
   return (
-    <div className='p-5 flex-shrink-0 h-full w-[300px] bg-blue-400 rounded-xl'>
-            <div className=' flex justify-between '>
-                    <h3 className='bg-red-600  text-sm px-3 py-1 rounded '>{data.category}</h3>
-                    <h4 className='text-base'>{data.taskDate}</h4>
-                    
-                 
-            </div>
-                <h2 className='mt-5 text-2xl font-semibold '>{data.taskTitle}</h2>
-                <p className='text-sm mt-2'>{data.taskDescription}</p>
-                <div className='mt-4'>
-                  <button className='w-full bg-gray-400'>Accept Task</button>
-
-                </div>
-       </div>
+    <div className='card p-5 flex-shrink-0 h-full w-[300px] hover-raise tilt'>
+      <div className='flex justify-between items-center'>
+        <h3 className='text-xs font-semibold px-2 py-1 rounded-full bg-sky-600/20 text-sky-300 border border-sky-500/30'>{data.category}</h3>
+        <h4 className='text-xs text-slate-400'>{data.taskDate}</h4>
+      </div>
+      <h2 className='mt-4 text-xl font-semibold'>{data.taskTitle}</h2>
+      <p className='text-sm mt-1.5 text-slate-300'>{data.taskDescription}</p>
+      <div className='mt-4'>
+        <button onClick={onAccept} className='btn bg-slate-700 hover:bg-slate-600 w-full'>Accept Task</button>
+      </div>
+    </div>
   )
 }
 

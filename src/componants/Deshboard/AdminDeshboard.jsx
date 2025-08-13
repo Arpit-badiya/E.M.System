@@ -5,7 +5,7 @@ import AllTask from '../other/AllTask'
 
 const AdminDeshboard = (props) => {
   return (
-    <div className='h-screen w-full p-7'>
+    <div className='h-screen w-full p-6 md:p-10 animate-fade-in'>
       <Header changeUser={props.changeUser}/>
      <CreateTask />
      <AllTask />

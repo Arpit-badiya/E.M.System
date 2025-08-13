@@ -1,4 +1,4 @@
-import { useEffect, useState, React, useContext } from 'react'
+import { useEffect, useState, useContext } from 'react'
 import Login from './componants/Auth/Login'
 import EmployeDeshboard from './componants/Deshboard/EmployeDeshboard'
 import AdminDeshboard from './componants/Deshboard/AdminDeshboard'
@@ -10,12 +10,12 @@ const App = () => {
   const [userData,setUserData] = useContext(AuthContext)
   
   useEffect(()=>{
-    const loggedInUser = localStorage.getItem("loggedInUser")
-    if(loggedInUser){
-      const userData = JSON.parse(loggedInUser)
-      setUser(userData.role)
-      if(userData.role === "employee" && authData) {
-        const employee = authData.employees.find(e => e.email === userData.email)
+    const stored = localStorage.getItem("loggedInUser")
+    if(stored){
+      const parsed = JSON.parse(stored)
+      setUser(parsed.role)
+      if(parsed.role === "employee" && Array.isArray(userData)) {
+        const employee = userData.find(e => e.email === parsed.email)
         if(employee) {
           setLoggedInUserData(employee)
         }

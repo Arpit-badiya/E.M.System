@@ -17,11 +17,14 @@ const Header = (props) => {
   }
   ;
   console.log("localstorage firstname:",localStorage.getItem("firstName"))
+  const displayName = props?.data?.firstName || 'Admin'
   return (
-    <div className='flex justify-between items-end'>
-        <h1 className='text-2xl font-medium'>Hii<br /><span className='text-3xl font-semibold'>👋</span></h1>
-        <button onClick={logOutUser} className='bg-red-600 text-white font-medium text-lg px-5 py-2 rounded-sm active:scale-90 transition-transform'>Logout</button>
-      
+    <div className='flex justify-between items-center card glass px-5 py-4 animate-fade-in tilt'>
+        <div>
+          <h1 className='text-xl font-semibold'>Hi, {displayName} <span className='align-middle'>👋</span></h1>
+          <p className='text-xs text-slate-400 mt-0.5'>Have a productive day</p>
+        </div>
+        <button onClick={logOutUser} className='btn btn-danger active:scale-95 transition-transform'>Logout</button>
     </div>
   )
 }
