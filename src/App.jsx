@@ -24,23 +24,32 @@ const App = () => {
   },[userData])
 
   const handleLogin = (email, password) => {
-    if (email == "admin@me.com" && password == "123") {
+    if (email === "admin@me.com" && password === "123") {
       setUser("admin")
-      localStorage.setItem("loggedInUser", JSON.stringify({role: "admin"}))
+      localStorage.setItem("loggedInUser", JSON.stringify({ role: "admin" }))
+      return
     }
-    else if (userData) {
-      const employee = userData.find((e)=>email == e.email && e.password == password)
-      if(employee){
+
+    if (Array.isArray(userData)) {
+      const employee = userData.find(
+        (e) => email === e.email && password === e.password
+      )
+
+      if (employee) {
         setUser("employee")
         setLoggedInUserData(employee)
-        localStorage.setItem("loggedInUser", JSON.stringify({
-          role: "employee",
-          email: employee.email
-        }))
+        localStorage.setItem(
+          "loggedInUser",
+          JSON.stringify({
+            role: "employee",
+            email: employee.email,
+          }),
+        )
+        return
       }
-    } else {
-      alert("Invalid Credentials");
     }
+
+    alert("Invalid email or password")
   }
 
   const handleLogout = () => {
